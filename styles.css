@@ -1,0 +1,127 @@
+/* Styles for Aroosh Boutique demo site */
+:root{
+  --accent-gradient: linear-gradient(90deg,#ff3b30,#ff7a18);
+  --nav-height:72px;
+  --max-width:1100px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial;background:#fff;color:#111;line-height:1.45}
+.navbar{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;padding:10px 20px;height:var(--nav-height);background:rgba(255,255,255,0.95);backdrop-filter:blur(6px);border-bottom:1px solid rgba(0,0,0,0.04);z-index:60}
+.left{display:flex;align-items:center;gap:12px}
+.admin{font-size:13px;padding:6px 8px;border-radius:8px;border:1px solid rgba(0,0,0,0.06);background:#fff;cursor:default}
+.logo{width:48px;height:48px;border-radius:10px;display:grid;place-items:center;background:conic-gradient(from 200deg,#ff8a00,#ff3b30,#ffb86b);color:#fff;font-weight:700}
+.brand-name{font-weight:800;background:var(--accent-gradient);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-transform:uppercase;letter-spacing:0.4px}
+.center{display:flex;align-items:center;gap:18px;flex:1;margin-left:6px}
+.search input{padding:8px 12px;border-radius:28px;border:1px solid rgba(0,0,0,0.06);min-width:220px}
+.nav-links{list-style:none;display:flex;gap:12px;padding:0;margin:0}
+.nav-links a{text-decoration:none;padding:8px 10px;border-radius:8px;color:#222;font-weight:600}
+.nav-links a:hover{color:#ff4b2a;background:rgba(255,122,24,0.06)}
+.right{display:flex;align-items:center;gap:12px}
+.shop-now{padding:10px 14px;border-radius:999px;border:0;background:linear-gradient(90deg,#ff3b30,#ff7a18);color:#fff;font-weight:700;cursor:pointer}
+.hamburger{display:none;padding:8px;border-radius:8px;border:1px solid rgba(0,0,0,0.06);background:#fff;cursor:pointer}
+
+/* HERO */
+.hero{position:relative;height:70vh;min-height:420px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.25),rgba(0,0,0,0.35));z-index:1}
+.hero-content{position:relative;z-index:2;color:#fff;text-align:center;padding:20px;max-width:900px}
+.hero-content h1{font-size:42px;margin:0 0 12px;font-weight:800;letter-spacing:1px}
+.hero-content p{margin:0 0 18px;font-size:18px}
+.cta{display:inline-block;padding:12px 18px;border-radius:999px;background:linear-gradient(90deg,#ff3b30,#ff7a18);color:#fff;text-decoration:none;font-weight:700}
+
+/* COLLECTION */
+.collection{padding:48px 20px;background:#fff}
+.collection h2{text-align:center;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;max-width:var(--max-width);margin:0 auto}
+.card{background:linear-gradient(180deg,#fff,#fff);border-radius:12px;padding:0;overflow:hidden;display:flex;align-items:center;justify-content:center;height:220px;border:1px solid rgba(0,0,0,0.04)}
+.card .img{width:100%;height:100%;display:grid;place-items:center;font-weight:700;color:#fff;background:linear-gradient(135deg,#ffb86b,#ff3b30);cursor:pointer}
+.card .img::after{content:attr(data-title);position:absolute;bottom:10px;left:12px;font-size:13px;opacity:0.9}
+
+/* ABOUT */
+.about{padding:40px 20px;background:#fff}
+.about h2{text-align:center;margin-bottom:12px}
+.about p{max-width:900px;margin:0 auto;text-align:center}
+
+/* CONTACT */
+.contact{padding:40px 20px;background:#fff}
+.contact form{max-width:540px;margin:0 auto;display:grid;gap:12px}
+.contact input,.contact textarea{padding:12px;border-radius:8px;border:1px solid rgba(0,0,0,0.08)}
+.contact button{padding:12px;border-radius:8px;background:linear-gradient(90deg,#ff3b30,#ff7a18);color:#fff;border:0;font-weight:700;cursor:pointer}
+
+/* FOOTER */
+.footer{padding:20px;text-align:center;border-top:1px solid rgba(0,0,0,0.04);font-size:14px}
+
+/* MOBILE */
+@media(max-width:880px){
+  .nav-links{display:none}
+  .search input{min-width:120px}
+  .hamburger{display:block}
+}
+/* Custom Overrides for Aroosh Boutique Theme */
+  /* Page background gradient override */
+  body {
+    background: linear-gradient(180deg, #ff3b30 0%, #ff7a18 50%, #ffffff 100%) !important;
+  }
+
+  /* Hero button gradient override */
+  .cta {
+    background: linear-gradient(90deg, #ff3b30 0%, #ff7a18 50%, #ffffff 100%) !important;
+    color: #fff !important;
+  }
+
+  /* Shop Now button override */
+  .shop-now {
+    background: linear-gradient(90deg, #ff3b30 0%, #ff7a18 50%, #ffffff 100%) !important;
+    color: #fff !important;
+    box-shadow: 0 6px 20px rgba(255,59,48,0.2) !important;
+  }
+
+  /* Remove extra spacing from sections */
+  section, header, footer, main {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Collection cards slightly tighter spacing */
+  .collection .grid {
+    gap: 12px !important;
+  }
+
+  /* About cards spacing fix */
+  .about-cards {
+    gap: 12px !important;
+  }
+
+  /* Footer links spacing */
+  footer ul li a {
+    padding: 2px 0 !important;
+  }
+
+  /* Flex responsive utility */
+  .flex {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 12px !important;
+  }
+  .flex-center {
+    justify-content: center !important;
+    align-items: center !important;
+  }
+  .flex-col {
+    flex-direction: column !important;
+  }
+  .flex-row {
+    flex-direction: row !important;
+  }
+  .flex-1 {
+    flex: 1 1 0% !important;
+  }
+  @media (max-width: 700px) {
+    .flex-row {
+      flex-direction: column !important;
+    }
+    .flex {
+      gap: 8px !important;
+    }
+  }
+  

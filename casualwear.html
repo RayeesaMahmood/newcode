@@ -1,0 +1,852 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Aroosh Boutique - Pakistani Elegance</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  
+ <!-- NAVBAR -->
+  <style>
+    :root{
+      --bg:#ffffff;
+      --nav-height:70px;
+      --accent-gradient: linear-gradient(90deg,#8B0000 0%, #ff7a18 60%, #fff 100%);
+      --muted:#6b6b6b;
+      --glass: rgba(255,255,255,0.7);
+      --shadow: 0 6px 18px rgba(15,15,15,0.08);
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg,#fffafa,#fff);
+      color:#111;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    /* NAVBAR */
+    .navbar{
+      position:sticky;
+      top:0;
+      z-index:60;
+      height:var(--nav-height);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:10px 20px;
+      gap:12px;
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(6px);
+      box-shadow: var(--shadow);
+      border-bottom: 1px solid rgba(0,0,0,0.04);
+    }
+
+    /* left group (logo + name) */
+    .brand {
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+
+    .brand .logo {
+      width:48px;
+      height:48px;
+      display:inline-grid;
+      place-items:center;
+      border-radius:10px;
+      background: conic-gradient(from 200deg at 50% 50%, #ff8a00, #ff3b30, #ffb86b);
+      box-shadow: 0 6px 14px rgba(255,80,40,0.12), inset 0 -6px 18px rgba(0,0,0,0.04);
+      color:white;
+      font-weight:700;
+      font-size:18px;
+      user-select:none;
+    }
+
+    .brand .site-name{
+      font-weight:700;
+      font-size:18px;
+      letter-spacing:0.2px;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-transform:uppercase;
+    }
+
+    /* middle group (search & nav links on large screens) */
+    .center {
+      display:flex;
+      align-items:center;
+      gap:18px;
+      flex:1;
+      margin-left:6px;
+    }
+
+    .search-wrap{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      background:#fff;
+      border-radius:999px;
+      padding:8px 10px;
+      min-width:220px;
+      max-width:420px;
+      box-shadow: 0 6px 14px rgba(21,21,21,0.04);
+      border:1px solid rgba(0,0,0,0.04);
+    }
+
+    .search-wrap input{
+      border:0;
+      outline:0;
+      font-size:14px;
+      width:100%;
+      padding:6px 4px;
+      background:transparent;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:18px;
+      align-items:center;
+      margin-left:8px;
+    }
+
+    .nav-links a{
+      text-decoration:none;
+      color:#222;
+      font-weight:600;
+      font-size:15px;
+      padding:8px 10px;
+      border-radius:8px;
+    }
+
+    .nav-links a:hover{
+      background:rgba(255,122,24,0.08);
+      color: #ff5224;
+    }
+
+    /* right group (admin + shop now + mobile hamburger) */
+    .right {
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+
+    .admin-btn{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 10px;
+      border-radius:10px;
+      background:transparent;
+      border:1px solid rgba(0,0,0,0.06);
+      cursor:pointer;
+      font-weight:600;
+      font-size:13px;
+    }
+
+    .admin-btn .avatar{
+      width:30px;
+      height:30px;
+      border-radius:8px;
+      display:inline-grid;
+      place-items:center;
+      background:linear-gradient(180deg,#fff,#fff0);
+      box-shadow:0 3px 8px rgba(0,0,0,0.06);
+    }
+
+    .shop-now{
+      padding:10px 14px;
+      border-radius:999px;
+      font-weight:700;
+      border:0;
+      cursor:pointer;
+      background: var(--accent-gradient);
+      color:white;
+      box-shadow: 0 8px 22px rgba(255,95,45,0.12);
+    }
+
+    /* mobile */
+    .hamburger{
+      display:none;
+      width:40px;
+      height:40px;
+      border-radius:10px;
+      background:transparent;
+      border:1px solid rgba(0,0,0,0.06);
+      align-items:center;
+      justify-content:center;
+      cursor:pointer;
+    }
+
+    /* mobile menu (hidden on large screens) */
+    .mobile-menu{
+      display:none;
+      position:absolute;
+      left:0; right:0;
+      top:var(--nav-height);
+      background:white;
+      box-shadow: 0 12px 30px rgba(12,12,12,0.08);
+      border-bottom-left-radius:12px;
+      border-bottom-right-radius:12px;
+      padding:12px 18px;
+      z-index:50;
+    }
+
+    .mobile-menu a{
+      display:block;
+      padding:12px 8px;
+      border-radius:8px;
+      text-decoration:none;
+      color:#222;
+      font-weight:600;
+    }
+    .mobile-menu a:hover{background:#fff2ea;color:#ff4b2a}
+
+    /* small devices */
+    @media (max-width:880px){
+      .nav-links{display:none}
+      .search-wrap{min-width:120px; max-width:180px}
+      .hamburger{display:flex}
+      .center{gap:8px}
+      .brand .site-name{font-size:16px}
+    }
+
+    @media (max-width:560px){
+      .search-wrap{display:none}
+      .admin-btn span{display:none}
+      .brand .logo{width:40px;height:40px;font-size:16px}
+      .shop-now{padding:8px 10px;font-size:14px}
+    }
+
+    /* small content example to show effect */
+    main{padding:30px}
+    .demo-card{
+      margin-top:18px;
+      padding:18px;
+      background: #fff;
+      border-radius:12px;
+      box-shadow: 0 10px 30px rgba(15,15,15,0.03);
+      max-width:900px;
+    }
+  </style>
+
+  <!-- Wrapped navbar inside a div -->
+  <div id="navbar">
+    <nav class="navbar" role="navigation" aria-label="Main navigation">
+      <div class="brand" aria-hidden="false">
+        <a href="index.html" class="logo" title="Aroosh Boutique logo" style="background:none; padding:0;">
+          <img src="https://i.postimg.cc/jddYXNp4/Gold-Black-Elegant-Boutique-Logo.png" alt="Aroosh Boutique Logo" style="width:100%; height:100%; object-fit:contain; border-radius:10px;" />
+        </a>
+        <div class="site-name">Aroosh Boutique</div>
+      </div>
+
+      <div class="center">
+        <div class="search-wrap" role="search" aria-label="Site search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M21 21l-4.35-4.35" stroke="#6b6b6b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="11" cy="11" r="6" stroke="#6b6b6b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <input id="searchInput" type="search" placeholder="Search collection, dresses..." aria-label="Search">
+        </div>
+
+        <div class="nav-links" role="menubar" aria-label="Primary">
+          <a href="index.html" role="menuitem">Home</a>
+          <a href="#collection" role="menuitem">Collection</a>
+          <a href="#about" role="menuitem">About</a>
+          <a href="#contact" role="menuitem">Contact</a>
+        </div>
+      </div>
+
+      <div class="right">
+        <button class="admin-btn" id="adminBtn" title="Admin">
+          <div class="avatar" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 12a4 4 0 100-8 4 4 0 000 8z" stroke="#333" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M4 20a8 8 0 0116 0" stroke="#333" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span>Admin</span>
+        </button>
+        <a href="addtocart.html">
+          <button class="cart" id="cart-btn">Shopping Cart</button>
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M3 7h18M3 12h18M3 17h18" stroke="#333" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Mobile menu -->
+      <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+        <a href="index.html">Home</a>
+        <a href="#collection">Collection</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <hr style="margin:10px 0; border:none; height:1px; background:rgba(0,0,0,0.04)">
+        <a href="#shop" id="mobileShop">Shop Now</a>
+        <a href="#admin" id="mobileAdmin">Admin</a>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    (function(){
+      const hamburger = document.getElementById('hamburger');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const searchInput = document.getElementById('searchInput');
+      const adminBtn = document.getElementById('adminBtn');
+      const shopNowBtn = document.getElementById('shopNowBtn');
+      const mobileShop = document.getElementById('mobileShop');
+      const mobileAdmin = document.getElementById('mobileAdmin');
+
+      let mobileOpen = false;
+      function toggleMobile(open){
+        mobileOpen = (typeof open === 'boolean') ? open : !mobileOpen;
+        mobileMenu.style.display = mobileOpen ? 'block' : 'none';
+        hamburger.setAttribute('aria-expanded', mobileOpen ? 'true' : 'false');
+        mobileMenu.setAttribute('aria-hidden', mobileOpen ? 'false' : 'true');
+      }
+      hamburger.addEventListener('click', () => toggleMobile());
+
+      document.addEventListener('click', (e) => {
+        if(!mobileOpen) return;
+        const within = e.composedPath().some(el => el === mobileMenu || el === hamburger);
+        if(!within) toggleMobile(false);
+      });
+
+      searchInput.addEventListener('keydown', function(e){
+        if(e.key === 'Enter'){
+          const q = (this.value || '').trim();
+          if(!q){ alert('Type something to search the collection.'); return; }
+          alert('Searching for: ' + q);
+        }
+      });
+
+      adminBtn.addEventListener('click', function(){
+        alert('Admin panel (demo). Replace with real admin route.');
+      });
+
+      mobileAdmin?.addEventListener('click', function(e){
+        e.preventDefault();
+        alert('Admin panel (demo). Replace with real admin route.');
+        toggleMobile(false);
+      });
+
+      shopNowBtn.addEventListener('click', function(){
+        location.hash = '#collection';
+      });
+
+      mobileShop?.addEventListener('click', function(e){
+        e.preventDefault();
+        location.hash = '#collection';
+        toggleMobile(false);
+      });
+
+      document.addEventListener('keydown', function(e){
+        if(e.key === 'Escape' && mobileOpen) toggleMobile(false);
+      });
+    })();
+  </script>
+<main>
+    <h2 style="text-align:center; margin-bottom:32px; font-size:2.2rem; font-weight:700; letter-spacing:1px;">Casual Wear Collection</h2>
+    <div class="card-grid">
+      <!-- Card 1 -->
+      <div class="suit-card" data-name="Blush Pink Lawn Suit" data-color="Pink" data-img="https://i.postimg.cc/sXwhqqcG/IMG-20250927-WA0011.jpg">
+        <div class="card-img-wrap">
+          <img src="https://i.postimg.cc/sXwhqqcG/IMG-20250927-WA0011.jpg" alt="Casual Wear 1" />
+          <div class="card-hover">
+            <button class="buy-btn">Buy Now</button>
+            <button class="cart-btn">Add to Cart</button>
+          </div>
+        </div>
+        <div class="card-info">
+          <h3 class="suit-name">Blush Pink Lawn Suit</h3>
+          <p class="suit-color">Color: Pink</p>
+        </div>
+      </div>
+      <!-- Card 2 -->
+      <div class="suit-card" data-name="Olive Grace Kurti" data-color="Olive Green" data-img="https://i.postimg.cc/0QcwFFfM/IMG-20250927-WA0012.jpg">
+        <div class="card-img-wrap">
+          <img src="https://i.postimg.cc/0QcwFFfM/IMG-20250927-WA0012.jpg" alt="Casual Wear 2" />
+          <div class="card-hover">
+            <button class="buy-btn">Buy Now</button>
+            <button class="cart-btn">Add to Cart</button>
+          </div>
+        </div>
+        <div class="card-info">
+          <h3 class="suit-name">Olive Grace Kurti</h3>
+          <p class="suit-color">Color: Olive Green</p>
+        </div>
+      </div>
+      <!-- Card 3 -->
+      <div class="suit-card" data-name="Sunset Peach 2PC" data-color="Peach" data-img="https://i.postimg.cc/RFXHyyRH/IMG-20250927-WA0013.jpg">
+        <div class="card-img-wrap">
+          <img src="https://i.postimg.cc/RFXHyyRH/IMG-20250927-WA0013.jpg" alt="Casual Wear 3" />
+          <div class="card-hover">
+            <button class="buy-btn">Buy Now</button>
+            <button class="cart-btn">Add to Cart</button>
+          </div>
+        </div>
+        <div class="card-info">
+          <h3 class="suit-name">Sunset Peach 2PC</h3>
+          <p class="suit-color">Color: Peach</p>
+        </div>
+      </div>
+      <!-- Card 4 -->
+      <div class="suit-card" data-name="Classic Navy Kurta" data-color="Navy Blue" data-img="https://i.postimg.cc/LXN1wwTZ/IMG-20250927-WA0014.jpg">
+        <div class="card-img-wrap">
+          <img src="https://i.postimg.cc/LXN1wwTZ/IMG-20250927-WA0014.jpg" alt="Casual Wear 4" />
+          <div class="card-hover">
+            <button class="buy-btn">Buy Now</button>
+            <button class="cart-btn">Add to Cart</button>
+          </div>
+        </div>
+        <div class="card-info">
+          <h3 class="suit-name">Classic Navy Kurta</h3>
+          <p class="suit-color">Color: Navy Blue</p>
+        </div>
+      </div>
+      <!-- Card 5 -->
+      <div class="suit-card" data-name="Ivory Dream Suit" data-color="Ivory" data-img="https://i.postimg.cc/tJJxjkSJ/IMG-20250927-WA0015.jpg">
+        <div class="card-img-wrap">
+          <img src="https://i.postimg.cc/tJJxjkSJ/IMG-20250927-WA0015.jpg" alt="Casual Wear 5" />
+          <div class="card-hover">
+            <button class="buy-btn">Buy Now</button>
+            <button class="cart-btn">Add to Cart</button>
+          </div>
+        </div>
+        <div class="card-info">
+          <h3 class="suit-name">Ivory Dream Suit</h3>
+          <p class="suit-color">Color: Ivory</p>
+        </div>
+      </div>
+      <!-- Card 6 -->
+      <div class="suit-card" data-name="Emerald Breeze Kurti" data-color="Green" data-img="https://i.postimg.cc/brrthgCs/IMG-20250927-WA0016.jpg">
+        <div class="card-img-wrap">
+          <img src="https://i.postimg.cc/brrthgCs/IMG-20250927-WA0016.jpg" alt="Casual Wear 6" />
+          <div class="card-hover">
+            <button class="buy-btn">Buy Now</button>
+            <button class="cart-btn">Add to Cart</button>
+          </div>
+        </div>
+        <div class="card-info">
+          <h3 class="suit-name">Emerald Breeze Kurti</h3>
+          <p class="suit-color">Color: Green</p>
+        </div>
+      </div>
+      <!-- Card 7 -->
+      <div class="suit-card" data-name="Rosewood Lawn Suit" data-color="Maroon" data-img="https://i.postimg.cc/j227bcgD/IMG-20250927-WA0017.jpg">
+        <div class="card-img-wrap">
+          <img src="https://i.postimg.cc/j227bcgD/IMG-20250927-WA0017.jpg" alt="Casual Wear 7" />
+          <div class="card-hover">
+            <button class="buy-btn">Buy Now</button>
+            <button class="cart-btn">Add to Cart</button>
+          </div>
+        </div>
+        <div class="card-info">
+          <h3 class="suit-name">Rosewood Lawn Suit</h3>
+          <p class="suit-color">Color: Maroon</p>
+        </div>
+      </div>
+      <!-- Card 8 -->
+      <div class="suit-card" data-name="Sapphire Blue Kurta" data-color="Blue" data-img="https://i.postimg.cc/tJJxjkS1/IMG-20250927-WA0018.jpg">
+        <div class="card-img-wrap">
+          <img src="https://i.postimg.cc/tJJxjkS1/IMG-20250927-WA0018.jpg" alt="Casual Wear 8" />
+          <div class="card-hover">
+            <button class="buy-btn">Buy Now</button>
+            <button class="cart-btn">Add to Cart</button>
+          </div>
+        </div>
+        <div class="card-info">
+          <h3 class="suit-name">Sapphire Blue Kurta</h3>
+          <p class="suit-color">Color: Blue</p>
+        </div>
+      </div>
+      <!-- Card 9 -->
+      <div class="suit-card" data-name="Golden Sand Suit" data-color="Beige" data-img="https://i.postimg.cc/qqq3Twb3/IMG-20250927-WA0019.jpg">
+        <div class="card-img-wrap">
+          <img src="https://i.postimg.cc/qqq3Twb3/IMG-20250927-WA0019.jpg" alt="Casual Wear 9" />
+          <div class="card-hover">
+            <button class="buy-btn">Buy Now</button>
+            <button class="cart-btn">Add to Cart</button>
+          </div>
+        </div>
+        <div class="card-info">
+          <h3 class="suit-name">Golden Sand Suit</h3>
+          <p class="suit-color">Color: Beige</p>
+        </div>
+      </div>
+      <!-- Card 10 -->
+      <div class="suit-card" data-name="Mint Fresh Kurti" data-color="Mint Green" data-img="https://i.postimg.cc/C55qg7Pb/IMG-20250929-WA0007.jpg">
+        <div class="card-img-wrap">
+          <img src="https://i.postimg.cc/C55qg7Pb/IMG-20250929-WA0007.jpg" alt="Casual Wear 10" />
+          <div class="card-hover">
+            <button class="buy-btn">Buy Now</button>
+            <button class="cart-btn">Add to Cart</button>
+          </div>
+        </div>
+        <div class="card-info">
+          <h3 class="suit-name">Mint Fresh Kurti</h3>
+          <p class="suit-color">Color: Mint Green</p>
+        </div>
+      </div>
+      <!-- Card 11 -->
+      <div class="suit-card" data-name="Lilac Charm Suit" data-color="Lilac" data-img="https://i.postimg.cc/0jjwsnWG/IMG-20250929-WA0008.jpg">
+        <div class="card-img-wrap">
+          <img src="https://i.postimg.cc/0jjwsnWG/IMG-20250929-WA0008.jpg" alt="Casual Wear 11" />
+          <div class="card-hover">
+            <button class="buy-btn">Buy Now</button>
+            <button class="cart-btn">Add to Cart</button>
+          </div>
+        </div>
+        <div class="card-info">
+          <h3 class="suit-name">Lilac Charm Suit</h3>
+          <p class="suit-color">Color: Lilac</p>
+        </div>
+      </div>
+    </div>
+    <script>
+    // Simple cart logic using localStorage
+    document.addEventListener('DOMContentLoaded', function() {
+      document.querySelectorAll('.cart-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+          const card = btn.closest('.suit-card');
+          const item = {
+            name: card.getAttribute('data-name'),
+            color: card.getAttribute('data-color'),
+            img: card.getAttribute('data-img'),
+            qty: 1
+          };
+          let cart = [];
+          try {
+            cart = JSON.parse(localStorage.getItem('cart')) || [];
+          } catch(e) {}
+          // Check if already in cart, increase qty
+          const idx = cart.findIndex(i => i.name === item.name);
+          if(idx > -1) {
+            cart[idx].qty += 1;
+          } else {
+            cart.push(item);
+          }
+          localStorage.setItem('cart', JSON.stringify(cart));
+          alert(item.name + ' added to cart!');
+        });
+      });
+    });
+    </script>
+</main>
+<style>
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 32px;
+    max-width: 1100px;
+    margin: 0 auto 60px;
+}
+.suit-card {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 6px 24px rgba(60,20,20,0.08);
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+    position: relative;
+    min-width: 0;
+}
+.suit-card:hover {
+    box-shadow: 0 12px 32px rgba(60,20,20,0.16);
+}
+.card-img-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4/5;
+    overflow: hidden;
+}
+.card-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s;
+}
+.suit-card:hover .card-img-wrap img {
+    transform: scale(1.07);
+    filter: brightness(0.93) blur(0.5px);
+}
+.card-hover {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg,rgba(255,255,255,0.1) 40%,rgba(75,28,28,0.92) 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s;
+    padding-bottom: 28px;
+    gap: 10px;
+}
+.suit-card:hover .card-hover {
+    opacity: 1;
+    pointer-events: auto;
+}
+.buy-btn, .cart-btn {
+    padding: 10px 22px;
+    border-radius: 999px;
+    border: none;
+    font-weight: 700;
+    font-size: 1rem;
+    margin: 0 4px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+.buy-btn {
+    background: linear-gradient(90deg,#ff7a18,#ffd600);
+    color: #4b1c1c;
+    box-shadow: 0 4px 16px rgba(255,122,24,0.13);
+}
+.buy-btn:hover {
+    background: #4b1c1c;
+    color: #fff;
+}
+.cart-btn {
+    background: #fff;
+    color: #4b1c1c;
+    border: 1.5px solid #ffd600;
+}
+.cart-btn:hover {
+    background: #ffd600;
+    color: #4b1c1c;
+}
+.card-info {
+    padding: 18px 18px 16px 18px;
+    text-align: left;
+}
+.suit-name {
+    font-size: 1.18rem;
+    font-weight: 700;
+    margin: 0 0 6px 0;
+    color: #4b1c1c;
+}
+.suit-color {
+    font-size: 0.98rem;
+    color: #a97b3b;
+    margin: 0;
+}
+@media (max-width: 600px) {
+    .card-grid {
+        gap: 18px;
+    }
+    .card-info {
+        padding: 12px 10px 10px 10px;
+    }
+    .buy-btn, .cart-btn {
+        padding: 8px 12px;
+        font-size: 0.98rem;
+    }
+}
+</style>
+<script>
+    // Demo: show alert on Buy Now or Add to Cart
+    document.addEventListener('DOMContentLoaded', function() {
+        document.querySelectorAll('.buy-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                alert('Proceed to buy this suit.');
+            });
+        });
+        document.querySelectorAll('.cart-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                alert('Added to cart!');
+            });
+        });
+    });
+</script>
+<!-- FOOTER -->
+<footer class="footer" style="position:relative; overflow:hidden;">
+  <!-- Large Logo as Full Footer Background (Print Screen Effect) -->
+  <div class="footer-bg-logo"></div>
+  <style>
+  .footer-bg-logo {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    pointer-events: none;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    opacity: 0.13;
+    background: none;
+    mix-blend-mode: multiply;
+  }
+  .footer-bg-logo img {
+    width: 90vw;
+    max-width: 1100px;
+    height: auto;
+    object-fit: contain;
+    border-radius: 0;
+    filter: grayscale(100%) contrast(1.2) brightness(1.1) blur(0.5px);
+    margin-bottom: 0;
+    display: block;
+    opacity: 0.85;
+    mix-blend-mode: multiply;
+    user-select: none;
+  }
+  @media (max-width: 700px) {
+    .footer-bg-logo img {
+      width: 98vw;
+      max-width: 98vw;
+    }
+  }
+  </style>
+  <!-- The logo image -->
+  <img src="https://i.postimg.cc/jddYXNp4/Gold-Black-Elegant-Boutique-Logo.png" alt="Aroosh Boutique Logo" class="footer-bg-logo-img" style="display:none;">
+  <script>
+    // Insert the logo image into the background div after DOM loads
+    window.addEventListener('DOMContentLoaded', function() {
+      var bgDiv = document.querySelector('.footer-bg-logo');
+      if(bgDiv && !bgDiv.querySelector('img')) {
+        var img = document.createElement('img');
+        img.src = "https://i.postimg.cc/jddYXNp4/Gold-Black-Elegant-Boutique-Logo.png";
+        img.alt = "Aroosh Boutique Logo";
+        img.setAttribute('aria-hidden', 'true');
+        bgDiv.appendChild(img);
+      }
+    });
+  </script>
+ <footer class="boutique-footer">
+  <!-- Wave Background -->
+  <div class="wave-bg"></div>
+
+  <!-- Social Icons -->
+  <div class="footer-socials">
+    <a href="#"><i class="bi bi-tiktok"></i></a>
+    <a href="#"><i class="bi bi-instagram"></i></a>
+    <a href="#"><i class="bi bi-facebook"></i></a>
+    <a href="mailto:contact@arooshboutique.com"><i class="bi bi-envelope"></i></a>
+  </div>
+
+  <!-- Brand -->
+  <h1 class="footer-brand">AROOSH</h1>
+  <p class="footer-tagline">Pakistani Elegance · Timeless Style</p>
+
+  <!-- Bottom Info -->
+  <p class="footer-copy">© Aroosh Boutique 2025, All rights reserved</p>
+  <div class="footer-links">
+    <a href="#">Privacy Policy</a>
+    <a href="#">Cookie Policy</a>
+    <a href="#">Terms & Conditions</a>
+  </div>
+</footer>
+
+<!-- CSS -->
+<style>
+.boutique-footer {
+  position: relative;
+  background: #4b1c1c;
+  color: #fff;
+  text-align: center;
+  padding: 60px 20px 40px;
+  font-family: 'Poppins', sans-serif;
+  overflow: hidden;
+}
+
+/* Wavy background */
+.wave-bg {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  width: 100%;
+  height: 180px;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 150'><path fill='%23fff' d='M0,32L60,69.3C120,107,240,181,360,176C480,171,600,85,720,85.3C840,85,960,171,1080,176C1200,181,1320,107,1380,69.3L1440,32L1440,320L0,320Z'></path></svg>") no-repeat center;
+  background-size: cover;
+  opacity: 0.25;
+  z-index: 0;
+}
+
+/* Socials */
+.footer-socials {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-bottom: 25px;
+  position: relative;
+  z-index: 2;
+}
+.footer-socials a {
+  background: #fff;
+  color: #4b1c1c;
+  font-size: 1.4rem;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: 0.3s;
+}
+.footer-socials a:hover {
+  background: #e2b84d;
+  color: #4b1c1c;
+}
+
+/* Brand Name */
+.footer-brand {
+  font-size: 3.2rem;
+  font-weight: 800;
+  letter-spacing: 3px;
+  margin: 10px 0;
+  background: linear-gradient(90deg, #ff7a18, #ffd600);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  position: relative;
+  z-index: 2;
+}
+.footer-tagline {
+  font-size: 1rem;
+  color: #ffe9c2;
+  margin-bottom: 28px;
+  z-index: 2;
+  position: relative;
+}
+
+/* Copyright + Links */
+.footer-copy {
+  font-size: 0.9rem;
+  margin-bottom: 12px;
+  color: #f2d9c5;
+  position: relative;
+  z-index: 2;
+}
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 2;
+}
+.footer-links a {
+  font-size: 0.9rem;
+  color: #ffe9c2;
+  text-decoration: underline;
+  transition: 0.3s;
+}
+.footer-links a:hover {
+  color: #ffd600;
+}
+</style>
+
+<!-- Bootstrap Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+</body>
+</html>
